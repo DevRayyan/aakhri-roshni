@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aakhri Roshni 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05020a; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  #ui { pointer-events: none; }
+  #msg { position: fixed; inset: auto 0 45% 0; text-align: center; color: #fff; font: 700 20px "Trebuchet MS", sans-serif; }
+</style>
+</head>
+<body>
+<canvas id="three"></canvas>
+<canvas id="ui"></canvas>
+<div id="msg">3D load ho raha hai... (internet chahiye)</div>
+<script src="fx.js"></script>
+<script src="chars.js"></script>
+<script src="world.js"></script>
+<script src="audio.js"></script>
+<script type="module">
+const msg = document.getElementById('msg');
+try { window.THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'); }
+catch (e) { msg.textContent = '3D library load nahi hui. Internet check karke page refresh karein.'; throw e; }
+for (const name of ['g3d', 'a3d', 'b3d', 'u3d', 'c3d', 'z3d', 's3d']) {
+  await new Promise((ok, fail) => { const s = document.createElement('script'); s.src = name + '.js'; s.onload = ok; s.onerror = fail; document.body.appendChild(s); });
+}
+msg.remove();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Aakhri Roshni</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Georgia, serif; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); touch-action: none; }
+  #touch { position: fixed; inset: auto 0 8px 0; display: none; justify-content: space-between; padding: 0 10px; pointer-events: none; }
+  .pad { display: grid; grid-template-columns: repeat(3, 58px); gap: 6px; pointer-events: auto; }
+  .pad button { height: 52px; border-radius: 12px; border: 1px solid #fff6; background: #0008; color: #fff; font: 700 13px Georgia, serif; user-select: none; touch-action: none; }
+  @media (pointer: coarse) { #touch { display: flex; } }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720" aria-label="Aakhri Roshni game"></canvas></div>
+<div id="touch">
+  <div class="pad">
+    <button data-k="KeyS">Block</button><button data-k="KeyW">Jump</button><button data-k="ShiftLeft">Dash</button>
+    <button data-k="KeyA">&#9664;</button><button data-k="Enter">Skip</button><button data-k="KeyD">&#9654;</button>
+  </div>
+  <div class="pad">
+    <button data-k="KeyI">Upper</button><button data-k="KeyL">Blast</button><button data-k="KeyU">ULTRA</button>
+    <button data-k="KeyJ">Punch</button><button data-k="KeyK">Kick</button><button data-k="Space">Energy</button>
+  </div>
+</div>
+<script src="fx.js"></script>
+<script src="chars.js"></script>
+<script src="world.js"></script>
+<script src="audio.js"></script>
+<script src="powers.js"></script>
+<script src="engine.js"></script>
+<script src="story.js"></script>
+</body>
+</html>
